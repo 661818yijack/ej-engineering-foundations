@@ -37,7 +37,7 @@ Use answers already established in the task or authoritative project context. Co
 | --- | --- |
 | **INTENT — What are we trying to achieve and preserve?** | State the desired outcome, relevant constraints and priority when goals compete. A preferred technology is not the outcome. |
 | **WHY — Why intervene now?** | Identify the observed problem or credible consequence, the cost of leaving it alone, and what existing capabilities already cover. Keeping the current approach is a valid conclusion. |
-| **WHAT — What is sufficient?** | State the required behavior, scope, exclusions and evidence needed to judge completion. |
+| **WHAT — What is sufficient?** | State the minimum observable result, its scope and exclusions, and the evidence that would demonstrate it. Include any fallback the agreed criteria permit. |
 | **HOW — How will we deliver it?** | Choose the smallest sufficient approach, including reuse, composition, adaptation or justified new construction. |
 
 New evidence may change an earlier answer. Revise the affected decision and dependent work; preserve decisions that remain valid.
@@ -72,7 +72,7 @@ flowchart TD
 
 **Decision:** spend effort on the smallest intervention that satisfies the intent and required assurance.
 
-1. **S02.1 — Ask what can be omitted.** When deciding whether to add a capability, consider keeping the current approach, using an existing capability, composing tools, and building only a justified gap. Stop comparing once the decision has sufficient support.
+1. **S02.1 — Ask what can be omitted.** For a material proposed capability, ask “If we leave this out, which agreed outcome or required constraint would fail? What already covers it? What is the least observable behavior and evidence that would close the remaining gap?” Check existing or composed capabilities with [F07](07-composition-before-construction.md). An existing solution, an explicit limitation or a partial result is sufficient when it meets the agreed criteria and required assurance under [F06](06-sufficient-quality.md). Omit or defer an addition when those conditions already hold. Otherwise address only the remaining gap. Stop comparing once the decision has sufficient support.
 2. **S02.2 — Prioritize demonstrated need.** Prefer recurring, consequential problems with usable evidence. A rare but credible severe or irreversible failure can justify a safeguard without deliberately reproducing the damage. Describe that rationale separately from measured frequency.
 3. **S02.3 — Count the full cost.** Consider engineering time, model input and output, execution resources, integration, maintenance and delayed useful work. A small adapter can be worthwhile when it reduces the total burden; fewer lines of code alone do not establish lower cost.
 4. **S02.4 — Gather evidence for a decision.** Before another search, experiment or review, name the unresolved question and how its answer could change the choice. Reuse available evidence and choose a bounded, safe check. Stop discretionary investigation when it no longer changes the decision.
