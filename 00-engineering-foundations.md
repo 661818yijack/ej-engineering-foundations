@@ -154,10 +154,14 @@ PROCEDURE S02_SELECT_SUFFICIENT_WORK(proposal):
   SELECT the supported approach with the least sufficient
     total work that satisfies all applicable requirements.
   IF execution is authorized:
-    EXECUTE and VERIFY against actual acceptance criteria.
-    IF verified: DELIVER and STOP optional work.
-    ELSE: CORRECT affected work when authorized and feasible;
-      otherwise REPORT INCOMPLETE or BLOCKED, never success.
+    APPLY DECIDE_AND_CONTINUE to perform the selected work,
+      verify required acceptance, and correct any failure through
+      a distinct, supported and bounded authorized next step.
+    IF the observed result is COMPLETE:
+      DELIVER with evidence; STOP optional work.
+    ELSE:
+      REPORT the actual INCOMPLETE or BLOCKED state;
+      do not present correction alone as verification.
   ELSE:
     REPORT the recommendation and its evidence without
       presenting the proposal as implemented or accepted.
@@ -186,7 +190,10 @@ PROCEDURE S03_PRESERVE_VALUE_AND_CAPACITY(change):
   IF a check poses credible harm or has uncontrolled cost:
     USE existing evidence or a safe disposable environment.
     REQUIRE applicable resource limits and stop conditions.
-    IF safety cannot be established: HOLD only that check.
+    IF safety cannot be established:
+      HOLD the affected check; DO NOT execute it.
+      CONTINUE only independent authorized work.
+      RETURN BLOCKED for the affected check.
 
   # S03.2 — Keep unaffected results and correct precisely.
   IDENTIFY the changed behavior, artifacts and dependencies.
@@ -206,8 +213,13 @@ PROCEDURE S03_PRESERVE_VALUE_AND_CAPACITY(change):
     candidate, revision and applicable acceptance criteria.
   CHECK important interactions among composed components.
   DISTINGUISH observed evidence from reports and unknowns.
-  IF verification fails: PRESERVE valid findings and correct
-    only the affected defect when authorized and feasible.
+  IF verification fails:
+    PRESERVE valid findings and still-supported evidence.
+    IF a safe, bounded and authorized correction is supported:
+      CORRECT only the affected defect; REVERIFY the changed result.
+    IF required guarantees remain unverified:
+      REPORT INCOMPLETE or BLOCKED, not success.
+      DO NOT retire the safeguard on that evidence.
 
   # S03.5 — Remove scaffolding only when replacement is safe.
   IF retiring or simplifying an existing mechanism:
@@ -262,7 +274,9 @@ PROCEDURE DECIDE_AND_CONTINUE(action):
   REUSE decisions and approvals already given.
   SET work limits and safety boundaries from applicable context.
 
-  REPEAT while further work is authorized, safe and useful:
+  RECORD attempted approaches, observed results and known facts.
+  REPEAT while a material decision remains AND a bounded, useful
+         investigation, compliant action or owner decision is pending:
 
     IDENTIFY the material unknowns that could change the choice.
     INSPECT relevant available sources and actual project state.
@@ -286,10 +300,12 @@ PROCEDURE DECIDE_AND_CONTINUE(action):
 
       RECORD the failed check and affected requirement.
       PRESERVE valid results and still-supported evidence.
-      IF a supported, bounded, authorized correction or different
-         compliant option can address the failure:
-        CORRECT only affected work; RECHECK on the next iteration.
-        CONTINUE.
+      IF a distinct, supported, bounded and authorized correction
+         or alternative can address the failure:
+        APPLY the targeted correction or select the new candidate.
+        UPDATE the recorded candidate and evidence.
+        CONTINUE to re-evaluate and verify the changed result.
+      DO NOT rerun an unchanged failure without new evidence.
       REPORT INCOMPLETE or BLOCKED using F06; never claim success.
       CONTINUE unaffected authorized work.
       RETURN.
@@ -305,7 +321,13 @@ PROCEDURE DECIDE_AND_CONTINUE(action):
 
     IF another authorized investigation or remediation has
        a justified chance of resolving the remaining gap:
-      CONTINUE with that bounded work.
+      PERFORM that distinct, safe, bounded step.
+      RECORD the new evidence or failed attempt.
+      IF no progress remains feasible:
+        REPORT INCOMPLETE or BLOCKED using F06.
+        CONTINUE unaffected authorized work.
+        RETURN.
+      CONTINUE.
 
     ELSE:
       REPORT the specific unmet criterion, unavailable evidence
