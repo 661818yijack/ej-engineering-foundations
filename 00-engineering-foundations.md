@@ -115,11 +115,51 @@ Apply the following decision order. Required constraints, the primary outcome an
 | 3. Required evidence | Establish the applicable acceptance criteria against the actual result. Missing required evidence remains missing. |
 | 4. Discretionary effort | Choose additional work by expected benefit and full cost, then stop when it is not worthwhile. |
 
-For a missing fact, first inspect an available source or use a safe, bounded check. Choose among already-authorized approaches when the choice preserves the intended outcome, scope, required criteria, safety boundaries and agreed cost or resource limits. A fact changing which approach is preferred does not by itself require owner approval. For a reversible implementation choice within those boundaries, choose a reasonable approach and state an assumption when it affects the result.
+**Default responsibility:** Own decisions within the user's existing authorization. Technical uncertainty is work to investigate and resolve, not a reason to return an already-delegated task to the owner. For a material decision, use the following procedure; routine actions do not require a separate ritual.
 
-If a remaining ambiguity or conflict prevents a compliant decision within existing authority, pause only the affected action, identify the competing interpretations or requirements, and ask the owner for the missing decision. Continue unaffected authorized work.
+```text
+PROCEDURE DECIDE_AND_CONTINUE(action):
 
-Do not seek approval again for an action already authorized in the task. Do not invent an exception, silently waive a requirement, or turn optional advice into a new gate.
+  RECOVER the accepted outcome, requirements, constraints,
+          prior decisions, evidence and actual task authorization.
+  REUSE decisions and approvals already given.
+
+  FOR EACH missing fact that could materially change the decision:
+    INSPECT available sources and actual project state.
+    RUN a safe, bounded check only when authorized and useful.
+    STOP investigating when evidence suffices or further
+      investigation would not reasonably change the choice.
+
+  IDENTIFY workable options.
+  REJECT options that violate required outcomes, boundaries,
+         acceptance criteria or authorized scope.
+
+  IF a compliant option is supported AND already authorized:
+    CHOOSE the smallest sufficient, evidence-supported approach.
+    STATE material assumptions or limitations.
+    EXECUTE the authorized action; VERIFY its actual result.
+    DO NOT ask approval for the technical choice, changed
+      preference or an action already covered by the task.
+    RETURN.
+
+  IF an actual owner-reserved decision or additional authority
+     is necessary to proceed (and not already delegated):
+    IDENTIFY precisely what only the owner can decide.
+    PRESENT relevant evidence, viable options, consequences,
+            and a supported recommendation where possible.
+    ASK only for the missing decision; do not ask again for
+      an approval already given.
+    HOLD only this action; CONTINUE independent authorized work.
+    RETURN.
+
+  REPORT the specific unresolved requirement, unavailable
+         evidence or infeasibility; do not call it success.
+  DO NOT invent permission, weaken required guarantees,
+         or turn optional advice into a new approval gate.
+  CONTINUE independent authorized work.
+```
+
+An ambiguity alone does not make a decision owner-reserved. A changed technical preference alone does not require approval. An agent must not silently change accepted requirements, approval status, safety boundaries or the task's authority. The procedure guides judgment; it does not grant new permission or replace applicable instructions.
 
 ## Use and maintenance
 
