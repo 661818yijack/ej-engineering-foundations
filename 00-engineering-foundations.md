@@ -25,7 +25,7 @@ Version 0.3 — engineering guidance organized around 守時、節事、持盈.
 
 Deliver useful, demonstrated outcomes with effort a solo engineer can sustain. Protect the working computer, data, active sessions and valid work. Keep the purpose coherent while changing methods when evidence justifies a better approach.
 
-These foundations guide humans and AI agents. The three governing principles below establish direction; F01–F07 explain their engineering application. The English operational meanings and numbered explanations define the intended behavior. The Chinese names provide inspiration, not additional unstated requirements.
+These foundations guide humans and AI agents. The three governing principles below establish direction; F01–F07 explain their engineering application. The decision statements, algorithms and numbered explanations together define the intended behavior. The Chinese names provide inspiration, not additional unstated requirements.
 
 **Attribution:** this project selects 守時、節事、持盈 from ideas attributed to 范蠡 in [國語·越語下](https://zh.wikisource.org/wiki/國語/卷21) and adapts them to engineering. The text explicitly groups 持盈、定傾、節事; 守時 appears nearby. Our selection and engineering meanings are modern interpretations, not a literal translation or a claim that the historical text proves the method works.
 
@@ -62,6 +62,50 @@ flowchart TD
 
 **Decision:** choose an approach that serves the intent under current conditions; reconsider it when relevant evidence changes.
 
+### Algorithm — S01
+
+```text
+PROCEDURE S01_CHOOSE_FOR_PRESENT_CONDITIONS(decision):
+
+  # S01.1 — Preserve the purpose, not a preferred tool.
+  RECOVER the accepted outcome, priorities, constraints and
+    authorization from the task and authoritative records.
+  IF a decision depends on genuinely missing owner intent:
+    USE DECIDE_AND_CONTINUE to determine whether escalation
+      is necessary; do not invent a new objective.
+
+  # S01.2 — Test assumptions against the present situation.
+  IDENTIFY facts and assumptions that could change the choice.
+  REUSE relevant evidence; distinguish OBSERVED, REPORTED,
+    INFERRED and UNKNOWN.
+  INSPECT available sources and actual state before asking.
+  RUN safe, bounded checks only when authorized and useful.
+
+  # S01.3 — Compare compliant solutions without fixing a tool.
+  CONSIDER suitable reuse, composition, adaptation or new work.
+  REJECT options that fail the accepted outcomes, requirements,
+    safety boundaries, cost limits or authority.
+  COMPARE remaining options using current evidence and full cost.
+  IF a supported compliant choice is already authorized:
+    SELECT it independently; record material assumptions.
+  ELSE:
+    USE DECIDE_AND_CONTINUE for the affected decision.
+
+  # S01.4 — Revise only decisions affected by new evidence.
+  WHEN verified capabilities, requirements, failures or costs
+       materially change:
+    REASSESS the affected choice and dependent work.
+    PRESERVE still-valid decisions, evidence and other work.
+
+  # S01.5 — Do not treat forecasts as established capability.
+  KEEP forecasts separate from observed behavior.
+  BEFORE retiring a safeguard, VERIFY that all required
+    guarantees remain covered AND the change is authorized.
+  REPORT the chosen approach, evidence and meaningful limits.
+```
+
+### Explanation — S01.1–S01.5
+
 1. **S01.1 — Anchor the decision in intent.** Reuse the agreed outcome and constraints before comparing tools or plans. If two options optimize different goals, compare them against that shared intent; do not silently choose a new goal.
 2. **S01.2 — Use current, relevant evidence.** Check the assumptions that determine the choice: available capability, actual failure, operating conditions and cost. Distinguish observed behavior from a report, an inference or an unknown using F04.
 3. **S01.3 — Keep the solution open.** A request to solve a problem does not itself require a particular model, algorithm, language or architecture. Compare suitable existing approaches; implement a specified technology when it is an actual task constraint.
@@ -72,15 +116,108 @@ flowchart TD
 
 **Decision:** spend effort on the smallest intervention that satisfies the intent and required assurance.
 
+### Algorithm — S02
+
+```text
+PROCEDURE S02_SELECT_SUFFICIENT_WORK(proposal):
+
+  # S02.1 — Determine whether a real capability gap exists.
+  RECOVER the accepted outcome, required criteria, permitted
+    fallbacks, current behavior and existing capabilities.
+  IF omitting the proposal still meets all required criteria:
+    OMIT or DEFER it; record the reason if material.
+    RETURN.
+  IDENTIFY the specific uncovered behavior and the minimum
+    observable result and evidence needed to close that gap.
+
+  # S02.2 — Compare consequences, not just incident counts.
+  CHECK observed recurrence, exposure and consequence.
+  INCLUDE credible severe or irreversible failures even when
+    measured frequency is unavailable; label uncertainty.
+
+  # S02.3 — Count the entire cost of achieving the result.
+  COMPARE compliant alternatives using implementation,
+    investigation, documentation, testing, model usage,
+    owner interruptions, rework, runtime and maintenance.
+  DO NOT optimize for fewer words, files, lines or tokens
+    if that increases ambiguity, errors or total effort.
+
+  # S02.4 — Investigate only decision-changing unknowns.
+  FOR EACH material missing fact:
+    STATE which decision the evidence could change.
+    REUSE available evidence; perform an authorized, safe
+      bounded check when its result is worth the effort.
+    STOP discretionary investigation when more data
+      would not reasonably change the choice.
+
+  # S02.5 — Keep required assurance; stop optional expansion.
+  SELECT the supported approach with the least sufficient
+    total work that satisfies all applicable requirements.
+  IF execution is authorized:
+    EXECUTE and VERIFY against actual acceptance criteria.
+    IF verified: DELIVER and STOP optional work.
+    ELSE: CORRECT affected work when authorized and feasible;
+      otherwise REPORT INCOMPLETE or BLOCKED, never success.
+  ELSE:
+    REPORT the recommendation and its evidence without
+      presenting the proposal as implemented or accepted.
+```
+
+### Explanation — S02.1–S02.5
+
 1. **S02.1 — Ask what can be omitted.** For a material proposed capability, ask “If we leave this out, which agreed outcome or required constraint would fail? What already covers it? What is the least observable behavior and evidence that would close the remaining gap?” Check existing or composed capabilities with [F07](07-composition-before-construction.md). An existing solution, an explicit limitation or a partial result is sufficient when it meets the agreed criteria and required assurance under [F06](06-sufficient-quality.md). Omit or defer an addition when those conditions already hold. Otherwise address only the remaining gap. Stop comparing once the decision has sufficient support.
 2. **S02.2 — Prioritize demonstrated need.** Prefer recurring, consequential problems with usable evidence. A rare but credible severe or irreversible failure can justify a safeguard without deliberately reproducing the damage. Describe that rationale separately from measured frequency.
-3. **S02.3 — Count the full cost.** Consider engineering time, model input and output, execution resources, integration, maintenance and delayed useful work. A small adapter can be worthwhile when it reduces the total burden; fewer lines of code alone do not establish lower cost.
+3. **S02.3 — Count the full cost.** Consider engineering time, model input and output, execution resources, integration, maintenance and delayed useful work. A small adapter can be worthwhile when it reduces the total burden; fewer lines of code alone do not establish lower cost. Likewise, short instructions or documentation are not automatically cheaper if they increase agent confusion, owner interruptions, defects or rework.
 4. **S02.4 — Gather evidence for a decision.** Before another search, experiment or review, name the unresolved question and how its answer could change the choice. Reuse available evidence and choose a bounded, safe check. Stop discretionary investigation when it no longer changes the decision.
 5. **S02.5 — Stop at sufficient quality.** Deliver the agreed outcome and required assurance, then stop optional work whose benefit does not justify its cost. Budget exhaustion does not convert missing required evidence into success; use the completion states in F06.
 
 ## S03 — 持盈: preserve useful value and capacity
 
 **Decision:** preserve valid achievements and the ability to continue working; change the implementation when that better preserves the outcome.
+
+### Algorithm — S03
+
+```text
+PROCEDURE S03_PRESERVE_VALUE_AND_CAPACITY(change):
+
+  # S03.1 — Protect the working environment before a check.
+  IDENTIFY potential harm to the working computer, data,
+    active sessions and ongoing work.
+  IF a check poses credible harm or has uncontrolled cost:
+    USE existing evidence or a safe disposable environment.
+    REQUIRE applicable resource limits and stop conditions.
+    IF safety cannot be established: HOLD only that check.
+
+  # S03.2 — Keep unaffected results and correct precisely.
+  IDENTIFY the changed behavior, artifacts and dependencies.
+  PRESERVE verified results and evidence that remain valid.
+  TARGET the actual defect; do not discard unrelated work.
+
+  # S03.3 — Maintain the authorized objective over time.
+  RECOVER the main goal, current task, accepted decisions,
+    authoritative revisions and previously given authority.
+  IF evidence makes a prior decision obsolete:
+    REVISE only that decision and dependent work, within
+      authorization; otherwise seek the genuinely missing
+      owner decision through DECIDE_AND_CONTINUE.
+
+  # S03.4 — Protect guarantees, not just successful commands.
+  VERIFY affected required behavior against the actual
+    candidate, revision and applicable acceptance criteria.
+  CHECK important interactions among composed components.
+  DISTINGUISH observed evidence from reports and unknowns.
+  IF verification fails: PRESERVE valid findings and correct
+    only the affected defect when authorized and feasible.
+
+  # S03.5 — Remove scaffolding only when replacement is safe.
+  IF retiring or simplifying an existing mechanism:
+    CONFIRM its required guarantees and any recovery needs
+      remain covered, and the removal is authorized.
+    PRESERVE useful evidence and the needed recovery path.
+  REPORT actual results, residual risks and limitations.
+```
+
+### Explanation — S03.1–S03.5
 
 1. **S03.1 — Protect the working environment.** Do not reproduce a failure by putting the working computer, valuable data or active sessions at credible risk of loss or interruption. Use existing evidence or a bounded disposable test. Before resource-intensive work, establish resource limits and stop conditions; if these cannot be established, leave that experiment blocked.
 2. **S03.2 — Preserve valid work.** Identify the affected behavior or artifact and make the targeted correction. Retain verified results that remain relevant to the changed revision; do not discard the entire result because one part failed.
@@ -120,43 +257,67 @@ Apply the following decision order. Required constraints, the primary outcome an
 ```text
 PROCEDURE DECIDE_AND_CONTINUE(action):
 
-  RECOVER the accepted outcome, requirements, constraints,
-          prior decisions, evidence and actual task authorization.
+  RECOVER accepted outcomes, constraints, required assurance,
+          evidence, owner-reserved decisions and actual authority.
   REUSE decisions and approvals already given.
+  SET work limits and safety boundaries from applicable context.
 
-  FOR EACH missing fact that could materially change the decision:
-    INSPECT available sources and actual project state.
-    RUN a safe, bounded check only when authorized and useful.
-    STOP investigating when evidence suffices or further
-      investigation would not reasonably change the choice.
+  REPEAT while further work is authorized, safe and useful:
 
-  IDENTIFY workable options.
-  REJECT options that violate required outcomes, boundaries,
-         acceptance criteria or authorized scope.
+    IDENTIFY the material unknowns that could change the choice.
+    INSPECT relevant available sources and actual project state.
+    RUN safe, bounded checks ONLY when authorized and worthwhile.
+    STOP searching when evidence suffices or more investigation
+      would not reasonably change the decision.
 
-  IF a compliant option is supported AND already authorized:
-    CHOOSE the smallest sufficient, evidence-supported approach.
-    STATE material assumptions or limitations.
-    EXECUTE the authorized action; VERIFY its actual result.
-    DO NOT ask approval for the technical choice, changed
-      preference or an action already covered by the task.
-    RETURN.
+    IDENTIFY workable options.
+    REJECT options violating any required outcome, assurance,
+           safety boundary, accepted requirement or authority.
 
-  IF an actual owner-reserved decision or additional authority
-     is necessary to proceed (and not already delegated):
-    IDENTIFY precisely what only the owner can decide.
-    PRESENT relevant evidence, viable options, consequences,
-            and a supported recommendation where possible.
-    ASK only for the missing decision; do not ask again for
-      an approval already given.
-    HOLD only this action; CONTINUE independent authorized work.
-    RETURN.
+    IF an evidence-supported compliant option is authorized:
+      SELECT the smallest sufficient option independently.
+      STATE material assumptions and limits.
+      EXECUTE only the authorized action.
+      VERIFY actual behavior against accepted criteria.
 
-  REPORT the specific unresolved requirement, unavailable
-         evidence or infeasibility; do not call it success.
-  DO NOT invent permission, weaken required guarantees,
-         or turn optional advice into a new approval gate.
-  CONTINUE independent authorized work.
+      IF required verification passes:
+        REPORT completion with observed evidence.
+        RETURN COMPLETE.
+
+      RECORD the failed check and affected requirement.
+      PRESERVE valid results and still-supported evidence.
+      IF a supported, bounded, authorized correction or different
+         compliant option can address the failure:
+        CORRECT only affected work; RECHECK on the next iteration.
+        CONTINUE.
+      REPORT INCOMPLETE or BLOCKED using F06; never claim success.
+      CONTINUE unaffected authorized work.
+      RETURN.
+
+    IF a genuinely owner-reserved decision or additional authority
+       is necessary, and that decision was not already delegated:
+      IDENTIFY precisely what only the owner can decide.
+      PRESENT relevant evidence, viable options, consequences
+              and a supported recommendation where possible.
+      ASK only for the missing decision; HOLD only this action.
+      CONTINUE unaffected authorized work.
+      RETURN BLOCKED.
+
+    IF another authorized investigation or remediation has
+       a justified chance of resolving the remaining gap:
+      CONTINUE with that bounded work.
+
+    ELSE:
+      REPORT the specific unmet criterion, unavailable evidence
+             or infeasible requirement without claiming success.
+      CONTINUE unaffected authorized work.
+      RETURN INCOMPLETE_OR_BLOCKED.
+
+  REPORT any unmet required criteria and which applicable
+         safety, effort or authorization limit prevented progress.
+  DO NOT silently waive requirements or declare success.
+  CONTINUE unaffected authorized work.
+  RETURN INCOMPLETE_OR_BLOCKED.
 ```
 
 An ambiguity alone does not make a decision owner-reserved. A changed technical preference alone does not require approval. An agent must not silently change accepted requirements, approval status, safety boundaries or the task's authority. The procedure guides judgment; it does not grant new permission or replace applicable instructions.
@@ -165,7 +326,7 @@ An ambiguity alone does not make a decision owner-reserved. A changed technical 
 
 Read this index for direction and the relevant F document for the decision at hand. Link to the authoritative source instead of maintaining copies in every prompt. The catalog specifies guidance, not a new engine, hook, mandatory meeting, universal test quota or required review count.
 
-The existing EJJ MD v1 envelope and advisory metadata remain. A consuming task supplies its actual authority and acceptance policy. Prose defines the rules; diagrams summarize them. If they disagree, treat that as a documentation defect and apply the applicable instructions while resolving it.
+The existing EJJ MD v1 envelope and advisory metadata remain. A consuming task supplies its actual authority and acceptance policy. Decision statements, pseudocode and numbered explanations define the rules together; diagrams summarize them. Pseudocode describes intended agent behavior, not executable enforcement. If they disagree, treat that as a documentation defect and apply the applicable instructions while resolving it.
 
 [Traceability](TRACEABILITY.md) maps all numbered explanations to the prior foundations and this discussion. [Rewrite review](reviews/2026-11-28-rewrite.md) records the requested three review rounds. These are records of this revision, not additional paperwork required for every task.
 
