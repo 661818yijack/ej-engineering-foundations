@@ -273,12 +273,10 @@ PROCEDURE S03_PRESERVE_VALUE_AND_CAPACITY(change):
   TARGET the actual defect; do not discard unrelated work.
 
   # S03.3 — Maintain the authorized objective over time.
-  RECOVER the main goal, current task, accepted decisions,
-    authoritative revisions and previously given authority.
-  IF evidence makes a prior decision obsolete:
-    REVISE only that decision and dependent work, within
-      authorization; otherwise seek the genuinely missing
-      owner decision through DECIDE_AND_CONTINUE.
+  APPLY S03_3_PRESERVE_AND_REEVALUATE_DECISION to distinguish
+    lost context, defects, changed conditions and experiments.
+  PRESERVE accepted decisions unless authorized change is
+    justified by relevant evidence.
 
   # S03.4 — Protect guarantees, not just successful commands.
   VERIFY affected required behavior against the actual
@@ -308,6 +306,85 @@ PROCEDURE S03_PRESERVE_VALUE_AND_CAPACITY(change):
 3. **S03.3 — Preserve intent and decisions.** Keep the main goal, current task, constraints, accepted decisions and authoritative source visible. Reuse existing authorization. Update obsolete decisions explicitly rather than preserving them as permanent instructions.
 4. **S03.4 — Preserve demonstrated guarantees.** Bind results to the actual candidate and check. Verify the guarantees affected by a change, including the composition of reused tools. Model agreement, a clean Git diff or a green test count alone does not establish every promised property.
 5. **S03.5 — Retire what no longer earns its cost.** Preserve the useful behavior, evidence and any needed recovery path when removing obsolete scaffolding. Existing code is not a reason to keep a mechanism, and expected future capability is not a reason to remove it prematurely.
+
+### S03.3 — Preserve decisions while learning from evidence
+
+**Decision rule:** Recover before reconsidering. A forgotten decision, new conversation, isolated defect, recurring failure, new idea and authorized change are different events. Preserve accepted decisions and their supporting evidence, evaluation criteria, test datasets, relevant tracking and verified outcomes. Investigating or testing an alternative does not authorize adopting it. The newest discussion, test result, implementation or agent report does not automatically supersede an accepted decision.
+
+```text
+PROCEDURE S03_3_PRESERVE_AND_REEVALUATE_DECISION(event, context):
+
+  RECOVER the accepted product purpose, objectives, active task,
+    constraints, requirements, decisions and prior authority.
+  FIND the applicable accepted baseline and its rationale,
+    evaluation function, test data, results, revision and
+    relevant execution/failure tracking when available.
+  IF records conflict:
+    DISTINGUISH proposed, accepted, superseded, implemented
+      and verified states using their actual authority and evidence.
+    DO NOT use recency alone to choose the governing decision.
+    IF a material owner-reserved conflict remains:
+      HOLD only dependent work through DECIDE_AND_CONTINUE.
+
+  IDENTIFY why reconsideration arose:
+    IF context was forgotten, missing or resumed in a new session:
+      RESTORE the accepted context; DO NOT redesign by default.
+    ELSE IF an isolated defect or failed check appeared:
+      CORRECT the affected behavior and REVERIFY;
+      DO NOT reopen unrelated choices by default.
+    ELSE IF failures recur or expose a systemic cause:
+      INVESTIGATE the cause using relevant tracked evidence;
+      REOPEN only decisions the findings materially affect.
+    ELSE IF a credible severe or irreversible consequence appears:
+      APPLY necessary safeguards immediately and investigate safely;
+      DO NOT wait for repeated failures.
+    ELSE IF conditions, requirements or verified capabilities change:
+      IDENTIFY affected decisions and dependencies under S01.4.
+    ELSE IF an interesting new idea or performance claim appears:
+      TREAT it as a candidate for evaluation, not as an adopted change.
+    ELSE IF the owner requests a new goal or decision:
+      CHECK the requested scope and authority using S01.1.
+    ELSE:
+      PRESERVE the current decision; CONTINUE authorized work.
+
+  FOR EACH candidate alternative worth evaluating:
+    ASK which required outcome, risk or total cost it could improve.
+    REUSE the baseline, evaluation function and representative
+      repository test data when they remain applicable.
+    IF criteria, environment or datasets differ materially:
+      IDENTIFY the differences; DO NOT claim directly comparable
+        results without a justified comparison.
+    IF a safe bounded experiment is authorized and worthwhile:
+      TEST in isolation without replacing the accepted baseline.
+      RECORD the candidate, conditions, results, failed cases,
+        uncertainty and evidence for later comparison.
+    ELSE:
+      REPORT what is unknown and why testing was skipped or blocked.
+
+  COMPARE the candidate with the baseline against accepted
+    outcomes, required assurance, risk, full cost and evidence.
+  IF no supported improvement justifies change:
+    KEEP the accepted decision and verified implementation.
+  ELSE IF adoption is requested and authorized, and necessary
+          criteria and plan approvals are satisfied:
+    UPDATE only the affected accepted decisions and dependencies.
+    PRESERVE still-valid evidence and work; IMPLEMENT and VERIFY
+      only the authorized change.
+  ELSE:
+    REPORT an evidence-backed recommendation or experiment;
+    DO NOT silently promote it to an accepted product change.
+
+  RETAIN useful decision rationale, evaluation method, test data,
+    tracking and verified results in existing project records.
+  DO NOT create duplicate records or track data without a
+    decision, recovery or improvement purpose.
+  RETURN the actual preserved/changed decision, evidence,
+    affected work and any remaining limits.
+```
+
+**Examples:** Resuming tomorrow is context recovery, not a reason to choose a new design. One failed test generally calls for a targeted correction, while recurrent failures warrant root-cause evaluation; a credible severe failure can warrant immediate attention. A social-media claim that an algorithm is 20% faster may justify a bounded experiment on the actual workload, but neither the claim nor a favorable test automatically authorizes replacement. Reuse repository evaluation functions, datasets and tracking to make comparisons repeatable and to improve future decisions.
+
+**Relationship to other principles:** S01.1 locates the request within the accepted hierarchy. S01.4 identifies when evidence reopens an affected decision. S02.2–S02.4 limit risk and investigation effort. S03.3 retains accepted context and comparable evidence throughout. S03.4 verifies any authorized change. This algorithm is decision guidance, not a mandatory script, universal new record format or autonomous change authority.
 
 ## Apply the seven engineering principles
 
