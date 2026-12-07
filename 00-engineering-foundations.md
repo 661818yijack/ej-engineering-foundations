@@ -70,6 +70,11 @@ PROCEDURE S01_CHOOSE_FOR_PRESENT_CONDITIONS(decision):
   # S01.1 — Preserve the purpose, not a preferred tool.
   RECOVER the accepted outcome, priorities, constraints and
     authorization from the task and authoritative records.
+  LOCATE the request within the accepted product, objectives,
+    commitments, feature/component and active task.
+  DISTINGUISH continuation, investigation, refinement, correction,
+    authorized change, new work and stop; do not promote an
+    exploratory or lower-level request into a new parent goal.
   IF a decision depends on genuinely missing owner intent:
     USE DECIDE_AND_CONTINUE to determine whether escalation
       is necessary; do not invent a new objective.
@@ -111,6 +116,49 @@ PROCEDURE S01_CHOOSE_FOR_PRESENT_CONDITIONS(decision):
 3. **S01.3 — Keep the solution open.** A request to solve a problem does not itself require a particular model, algorithm, language or architecture. Compare suitable existing approaches; implement a specified technology when it is an actual task constraint.
 4. **S01.4 — Reconsider on a meaningful change.** A changed requirement, verified tool capability, recurring failure or material cost change can reopen the affected decision. Record what changed and which decision it affects; do not restart unrelated planning.
 5. **S01.5 — Treat forecasts as scenarios.** A possible future reduction in harness code is a reason to keep replacement feasible, not proof that current safeguards are unnecessary. Simplify or retire a mechanism only after its required guarantees remain covered and the change is authorized; apply S03 and F03.
+
+### S01.1 — Interpret requests within the hierarchy of intent
+
+**Decision rule:** Interpret each new request within the accepted organizational operating principles, product purpose, strategic objectives, delivery commitments, product structure and current task. A lower-level task, correction or investigation does not by itself replace a higher-level objective. Change only the affected decision and dependencies when the change is authorized; preserve unaffected commitments and verified work.
+
+These levels are not a rigid file tree. Objectives and delivery commitments describe *why and when* work is needed; features, components, business logic, data and configuration describe *what and where* the product contains work. A task may connect to both. Read existing accepted context rather than requiring a new hierarchy document for a routine request.
+
+```text
+PROCEDURE S01_1_INTERPRET_REQUEST(request, accepted_context):
+
+  RECOVER applicable accepted operating principles, product purpose,
+    objectives, delivery commitments, requirements, constraints,
+    current work, decisions, verified results and authority.
+  LOCATE the request's target and resolve references from relevant
+    conversation and project records, not keywords alone.
+  CLASSIFY the requested operation as CONTINUE, INVESTIGATE, REFINE,
+    CORRECT, CHANGE, CREATE or STOP, with uncertainty when material.
+  CHECK whether it supports existing intent, changes a requirement
+    or commitment, conflicts with constraints, or affects dependencies.
+
+  IF the request fits accepted intent and existing authority:
+    CONTINUE only the affected authorized work.
+  ELSE IF a change is explicit and authorized:
+    UPDATE the affected decision and its dependent work;
+    PRESERVE unaffected commitments and verified results.
+  ELSE IF the request is exploratory:
+    INVESTIGATE within its authorized scope;
+    DO NOT promote the findings into an accepted goal or change.
+  ELSE IF a material conflict needs genuinely owner-reserved intent
+          or authority that was not already delegated:
+    USE DECIDE_AND_CONTINUE; HOLD only the affected action.
+  ELSE:
+    USE the best supported interpretation within accepted boundaries.
+
+  SELECT the relevant task procedure only if execution is requested
+    and authorized; VERIFY the requested result and preserved
+    higher-level commitments; REPORT actual changes and limits.
+```
+
+**Examples:** “Design F03” normally targets an existing feature. “Research cloud deployment” is an investigation, not authorization to migrate. “Add cloud deployment to next year's roadmap” may revise a strategic commitment when authorized. An explicit change of product purpose is a higher-level change and requires its affected scope and dependencies to be handled. Existing authorization controls; this rule grants none.
+
+**Relationship to S03.3:** S01.1 interprets the new request or decision in context. S03.3 maintains that accepted context across tasks, sessions and revisions. Neither requires a universal prompt hook, new Skill or persistent database.
+
 
 ## S02 — 節事: do the least sufficient work
 
